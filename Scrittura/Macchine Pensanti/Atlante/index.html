@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlante di Macchine Pensanti</title>
+<meta name="claude:search" content="Una mappa interattiva di tutti i numeri della newsletter Macchine Pensanti, su intelligenza artificiale e umanesimo, disposti per territori tematici lungo una linea del tempo. Si tocca un punto per leggere la sintesi, i riferimenti e i numeri vicini; si cerca per parola o per autore; si seguono percorsi di lettura. Fondo blu oltremare, punti bianchi, accento rosso: un indice ragionato o una carta tematica di un archivio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#2033b8,#151c66);--bg:light-dark(#fff,#0b0f2a);--ink:light-dark(#11142a,#eef0ff);--mut:light-dark(#4b5070,#aab0d8);--acc:#ff5436;--line:light-dark(#e2e5f1,#262d5e);--soft:light-dark(#eef0fb,#141a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:22px;line-height:1.15}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--blue);color:#fff}
+.lede{max-width:62ch;font-size:18px;margin:14px 0 0;color:#dfe3ff}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 0}
+.figs b{display:block;font:600 34px/1 Newsreader,Georgia,serif}
+.figs span{color:#c9cfff;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 12px}
+#q{flex:1 1 260px;max-width:420px;font:16px "Source Sans 3",sans-serif;padding:11px 14px;border-radius:8px;border:0;background:#fff;color:#11142a;min-height:44px}
+#clr{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #8f9bff;background:transparent;color:#fff}
+#clr[hidden]{display:none}
+#cnt{color:#dfe3ff;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1040px){.grid{grid-template-columns:minmax(0,1fr) 360px}}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:680px}
+#map text{font-family:"Source Sans 3",sans-serif}
+#map circle{cursor:pointer}
+#det{background:var(--bg);color:var(--ink);border-radius:10px;padding:22px;align-self:start}
+#det .meta{color:var(--mut);font-size:15px;margin:0 0 8px}
+#det h2{font-size:30px}
+#det .st{font-style:italic;color:var(--mut);margin:8px 0 0}
+#det .x{margin:14px 0}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 10px;font-size:14px;margin:0 4px 4px 0}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;margin:6px 0 4px}
+.near{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.near h4{margin:10px 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+.lnk{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0;min-height:36px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--acc)}
+.lnk small{color:var(--mut);text-decoration:none}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.pn button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips p{width:100%;margin:0;color:#dfe3ff;font-size:15px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #6f7cf0;background:transparent;color:#fff;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.sec h2{margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:62ch}
+.route{padding:18px 0;border-top:1px solid var(--line)}
+.route p{margin:4px 0 12px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps li+li::before{content:"";width:16px;height:2px;background:var(--acc)}
+.steps button{min-height:44px;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;line-height:1.25}
+.steps small{display:block;color:var(--mut);font-size:13px}
+.terr{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px}
+@media(min-width:820px){.terr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.terr p{margin:4px 0 10px;color:var(--mut)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0 8px;font-weight:600}
+.bar i{display:block;height:10px;background:var(--blue);border-radius:2px}
+.terr .lnk{font-size:16px;padding:3px 0;min-height:32px}
+.top8{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+@media(min-width:720px){.row{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
+.row .lnk{padding:0;min-height:28px}
+.track{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.track span{display:flex;height:14px}
+.track .h{background:var(--blue)}
+.track .c{background:var(--acc)}
+.track em{font-style:normal;color:var(--mut);font-size:15px}
+.end{background:var(--blue);color:#fff}
+.end p{max-width:62ch;font-size:19px;color:#e7eaff}
+.end .go{background:#fff;color:#1a2490}
+.note{font-size:14px;color:#c9cfff;margin-top:26px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band top" id="mappa">
+<div class="in">
+<h1>Atlante di Macchine Pensanti</h1>
+<p class="lede">Tutti i numeri della newsletter, dal giugno 2025 a oggi, disposti per territori lungo il tempo. Ogni punto è un numero; più è grande, più ha fatto discutere. Toccalo per leggerne la sintesi e trovare i suoi vicini.</p>
+<div class="figs" id="figs"></div>
+<div class="tools">
+<label for="q" style="position:absolute;left:-9999px">Cerca nei numeri</label>
+<input id="q" type="search" placeholder="Cerca un tema, un titolo, un autore" autocomplete="off">
+<button id="clr" type="button" hidden>Mostra tutti</button>
+<span id="cnt" aria-live="polite"></span>
+</div>
+<div class="grid">
+<div class="scroll"><svg id="map" role="group" aria-label="Mappa dei numeri per territorio e data"></svg></div>
+<aside id="det" aria-live="polite"></aside>
+</div>
+<div class="chips" id="chips"><p>Bussole: gli autori che ritornano. Toccane uno per accendere i numeri in cui compare.</p></div>
+</div>
+</header>
+
+<section class="band sec">
+<div class="in">
+<h2>Da dove cominciare</h2>
+<p class="sub">Quattro percorsi di lettura, per chi arriva adesso o per chi cerca un filo preciso.</p>
+<div id="routes"></div>
+</div>
+</section>
+
+<section class="band sec" style="background:var(--soft)">
+<div class="in">
+<h2>I territori</h2>
+<p class="sub">Ogni numero sta in un solo territorio, ma molti parlano con quelli accanto.</p>
+<div class="terr" id="terr"></div>
+</div>
+</section>
+
+<section class="band sec">
+<div class="in">
+<h2>I numeri che hanno fatto più discutere</h2>
+<p class="sub">Apprezzamenti in blu, commenti in rosso, come risultano su Substack.</p>
+<div class="top8" id="top"></div>
+</div>
+</section>
+
+<footer class="band end">
+<div class="in">
+<h2>Il filo che li tiene insieme</h2>
+<p>Sotto i territori corre una sola domanda. Non che cosa sia l'intelligenza artificiale, ma come restiamo responsabili: di ciò che interpretiamo, di ciò che ricordiamo, di ciò che firmiamo. È la domanda dell'ermenetica: come rispondo di quello che so?</p>
+<a class="go" href="https://armandobisogno.substack.com/subscribe">Iscriviti a Macchine Pensanti</a>
+<p class="note"><span id="note"></span> <a href="https://www.armandobisogno.it/">armandobisogno.it</a></p>
+</div>
+</footer>
+
+<script>
+{
+const D={"g": "2026-12-11", "territori": [{"k": "ved", "n": "Vedere e credere", "x": "Deepfake, fiducia, verifica: come si costruisce un sapere affidabile quando l'immagine non fa più fede."}, {"k": "men", "n": "Mente e linguaggio", "x": "Il linguaggio come organo, la teoria della mente, la scrittura come pensiero portato fuori di noi."}, {"k": "cer", "n": "Il cervello che cambia", "x": "Plasticità, dopamina, il «sistema zero»: che cosa la rete fa alla nostra mente collettiva."}, {"k": "tec", "n": "Tecnica e potere", "x": "La tecnica come rimedio e veleno, le cosmotecniche, la geopolitica dei modelli, l'umano come essere mancante."}, {"k": "cre", "n": "Creare, imitare, firmare", "x": "Creatività, copia, autorialità: chi firma un testo, e che cosa significa ancora scrivere."}, {"k": "sac", "n": "Il sacro e la macchina", "x": "Oracoli, chat con Gesù, l'enciclica sull'IA: gli schemi religiosi con cui leggiamo le macchine."}, {"k": "scu", "n": "Imparare e insegnare", "x": "Scuola, università, tesi di laurea: dalla domanda punitiva alla responsabilità di chi impara."}, {"k": "hum", "n": "Humanities ed ermenetica", "x": "Filologia, dati, prodotti culturali: il sapere umanistico come esercizio di responsabilità."}, {"k": "pre", "n": "Presenza e assenza", "x": "Identità, solitudine, lutto, concerti: il valore di esserci in un'epoca che conserva tutto."}, {"k": "can", "n": "Cantiere aperto", "x": "Annunci, libri, incontri: i numeri che raccontano la newsletter mentre cresce."}], "percorsi": [{"n": "Se arrivi adesso", "x": "Cinque numeri per capire da dove guarda questa newsletter.", "s": ["ermenetica", "speravo-de-mori-prima2", "cinquemila-anni-di-tecnologia", "lo-specchio-e-la-finestra", "lhai-copiato-da-wikipedia"]}, {"n": "Per chi insegna", "x": "Dalla paura della copia alla domanda su che cosa voglia dire imparare.", "s": ["cittadinanza-digitale", "prof-non-ho-capito", "quali-scrittori-vogliamo-formare", "substack-pangram-e-cyrano-de-bergerac", "lhai-copiato-da-wikipedia"]}, {"n": "Per chi scrive", "x": "Creatività, imitazione e firma: che cosa resta nostro quando scrive una macchina.", "s": ["letteratura-artificiale", "cose-la-creativita1", "cose-la-creativita2", "tormentoni-e-format", "lo-specchio-e-la-finestra", "finzioni"]}, {"n": "Per chi crede, o dubita", "x": "Gli schemi religiosi con cui interroghiamo le macchine.", "s": ["venti-minuti-con-gesu", "andate-al-diavolo", "dio-prompt", "un-oracolo-nel-mio-computer", "magnifica-fragile-umanita"]}], "posts": [{"s": "il-mio-clone-immortale", "d": "2025-06-06", "t": "Il mio clone immortale", "st": "Se i nostri cloni ci sopravvivessero?", "u": "https://armandobisogno.substack.com/p/il-mio-clone-immortale", "l": "ved", "x": "Cloni digitali e identità dopo la morte: che cosa accade quando affidiamo a un software il ricordo di noi.", "r": [], "h": 8, "c": 0, "w": 680}, {"s": "speravo-de-mori-prima", "d": "2025-06-13", "t": "Speravo de morì prima", "st": "Cosa mi inquieta delle IA video (e dove secondo me potrebbe portarci)", "u": "https://armandobisogno.substack.com/p/speravo-de-mori-prima", "l": "ved", "x": "I video generati dall'IA parlano al Sistema 1: l'immagine falsa ci raggiunge prima che la ragione possa scartarla.", "r": ["Daniel Kahneman"], "h": 13, "c": 0, "w": 1095}, {"s": "speravo-de-mori-prima2", "d": "2025-06-20", "t": "Speravo de morì prima/2", "st": "Impariamo a dubitare (con metodo)", "u": "https://armandobisogno.substack.com/p/speravo-de-mori-prima2", "l": "ved", "x": "Il rimedio è antico: il probabilismo di Carneade, accettare solo ciò che offre molti elementi di conferma.", "r": ["Cicerone", "Carneade"], "h": 9, "c": 1, "w": 785}, {"s": "il-nostro-teatro-quotidiano", "d": "2025-06-27", "t": "Il nostro teatro quotidiano", "st": "Perché ogni giorno siamo tutti un po' fake", "u": "https://armandobisogno.substack.com/p/il-nostro-teatro-quotidiano", "l": "ved", "x": "La vita sociale è già una recita: la verifica scettica diventa una competenza di tutti i giorni.", "r": ["Erving Goffman"], "h": 7, "c": 3, "w": 644}, {"s": "cittadinanza-digitale", "d": "2025-07-04", "t": "Cittadinanza digitale", "st": "Quanto abbiamo bisogno di una vera alfabetizzazione critica", "u": "https://armandobisogno.substack.com/p/cittadinanza-digitale", "l": "scu", "x": "Quattro domande per un'alfabetizzazione critica: come ragiona l'algoritmo, da dove vengono i dati, con quale etica, con quali valori.", "r": [], "h": 3, "c": 0, "w": 820}, {"s": "cinquemila-anni-di-tecnologia", "d": "2025-07-11", "t": "Il compost dei miei pensieri", "st": "Perché siamo scritture sedimentate", "u": "https://armandobisogno.substack.com/p/cinquemila-anni-di-tecnologia", "l": "men", "x": "Scrivere è portare il pensiero fuori di sé: i testi come compost per il pensiero che verrà.", "r": ["Luciano Floridi"], "h": 9, "c": 0, "w": 578}, {"s": "falsa-mente", "d": "2025-07-18", "t": "Peluche affamati", "st": "Parliamo di 'Teoria della mente'", "u": "https://armandobisogno.substack.com/p/falsa-mente", "l": "men", "x": "Attribuiamo una mente a peluche e chatbot: la teoria della mente lavora anche quando dall'altra parte non c'è nessuno.", "r": [], "h": 5, "c": 0, "w": 568}, {"s": "e-gli-elefanti-muti", "d": "2025-07-25", "t": "E gli elefanti muti", "st": "Il linguaggio come 'organo mentale'", "u": "https://armandobisogno.substack.com/p/e-gli-elefanti-muti", "l": "men", "x": "Il linguaggio come organo evoluto per mutazioni casuali, e l'IA che entra nel nostro spazio simbolico.", "r": ["Steven Pinker"], "h": 3, "c": 1, "w": 603}, {"s": "una-cultura-definita", "d": "2025-08-01", "t": "Una cultura indefinita", "st": "Cosa intendiamo quando diciamo che una macchina 'pensa'?", "u": "https://armandobisogno.substack.com/p/una-cultura-definita", "l": "men", "x": "Diciamo che una macchina «pensa» o ha una «cultura», ma non abbiamo definizioni condivise nemmeno per noi.", "r": [], "h": 3, "c": 1, "w": 543}, {"s": "oltre-loccidente", "d": "2025-08-07", "t": "Oltre l'Occidente", "st": "Un agosto dedicato al rapporto tra tecnologia e geopolitca", "u": "https://armandobisogno.substack.com/p/oltre-loccidente", "l": "tec", "x": "Apre la serie d'agosto: imperi e nazioni, e l'illusione occidentale di un progresso universale.", "r": ["Dario Fabbri"], "h": 7, "c": 2, "w": 690}, {"s": "lacuraeilveleno", "d": "2025-08-14", "t": "La cura e il veleno", "st": "La riflessione di Bernard Stiegler su tecnica e tecnologia", "u": "https://armandobisogno.substack.com/p/lacuraeilveleno", "l": "tec", "x": "La tecnica come pharmakon, rimedio e veleno insieme: dal sapere condiviso alla sorveglianza.", "r": ["Bernard Stiegler"], "h": 9, "c": 0, "w": 888}, {"s": "cosmotecniche", "d": "2025-08-21", "t": "Cosmotecniche", "st": "Geopolitica e tecnologia nella riflessione di Yuk Hui", "u": "https://armandobisogno.substack.com/p/cosmotecniche", "l": "tec", "x": "Una monocultura tecnologica rischia di cancellare altre tradizioni di pensiero sulla tecnica.", "r": ["Yuk Hui"], "h": 5, "c": 0, "w": 907}, {"s": "una-impossibile-neutralita", "d": "2025-08-28", "t": "Senza etichetta", "st": "Geopolitica, pluralismo e la sfida dei bias", "u": "https://armandobisogno.substack.com/p/una-impossibile-neutralita", "l": "tec", "x": "L'IA non è neutrale: etichette «nutrizionali» politiche per rendere visibili i valori incorporati nei modelli.", "r": [], "h": 7, "c": 0, "w": 1138}, {"s": "mind-change", "d": "2025-09-05", "t": "Mind Change", "st": "Come la tecnologia modifica il nostro cervello", "u": "https://armandobisogno.substack.com/p/mind-change", "l": "cer", "x": "La tecnologia modifica il cervello: plasticità, tassisti di Londra, stili cognitivi come eredità sociale.", "r": ["Susan Greenfield"], "h": 6, "c": 0, "w": 695}, {"s": "neuroweb", "d": "2025-09-19", "t": "Neuroweb", "st": "Come si sta formando la nostra nuova mente collettiva", "u": "https://armandobisogno.substack.com/p/neuroweb", "l": "cer", "x": "I quattro inneschi dopaminergici della rete e la mente collettiva che ne nasce.", "r": ["Susan Weinschenk"], "h": 6, "c": 0, "w": 775}, {"s": "system-zero", "d": "2025-10-03", "t": "System Zero", "st": "Come è fatto il terreno sul quale crescono i nostri pensieri?", "u": "https://armandobisogno.substack.com/p/system-zero", "l": "cer", "x": "Un'infrastruttura invisibile filtra il mondo prima della coscienza: la giustizia cognitiva come questione pubblica.", "r": ["Giuseppe Riva"], "h": 6, "c": 0, "w": 848}, {"s": "letteratura-artificiale", "d": "2025-10-17", "t": "Letteratura artificiale", "st": "Sta nascendo l'epoca della post-autorialità?", "u": "https://armandobisogno.substack.com/p/letteratura-artificiale", "l": "cre", "x": "Un'epoca post-autoriale? L'IA non sostiene ma rischia di sostituire la nostra capacità di rappresentare.", "r": ["Terrence Deacon"], "h": 24, "c": 5, "w": 868}, {"s": "cose-la-creativita1", "d": "2025-10-31", "t": "Cos'è la creatività?/1", "st": "Un dono magico o un processo riproducibile?", "u": "https://armandobisogno.substack.com/p/cose-la-creativita1", "l": "cre", "x": "Non un dono magico ma un meccanismo cognitivo: creatività psicologica e creatività storica.", "r": ["Margaret Boden"], "h": 9, "c": 0, "w": 939}, {"s": "cose-la-creativita2", "d": "2025-11-14", "t": "Cos'è la creatività?/2", "st": "La creatività umana come metabolismo esistenziale", "u": "https://armandobisogno.substack.com/p/cose-la-creativita2", "l": "cre", "x": "Combinare, esplorare, trasformare: la differenza umana sta in un metabolismo esistenziale.", "r": ["Margaret Boden"], "h": 8, "c": 2, "w": 1214}, {"s": "ermenetica", "d": "2025-12-05", "t": "Ermenetica", "st": "Il sapere umanistico come esercizio di responsabilità", "u": "https://armandobisogno.substack.com/p/ermenetica", "l": "hum", "x": "Ermeneutica più etica: la soggettività come metodo e la domanda che la guida, come rispondo di quello che so?", "r": [], "h": 5, "c": 0, "w": 850}, {"s": "un-tempo-libero-pieno-e-responsabile", "d": "2025-12-19", "t": "Un tempo libero, pieno e responsabile", "st": "La ricerca umanistica nell'era della IA", "u": "https://armandobisogno.substack.com/p/un-tempo-libero-pieno-e-responsabile", "l": "hum", "x": "L'IA libera l'umanista dal lavoro sui dati: il rigore non è la fatica, è la responsabilità interpretativa.", "r": [], "h": 15, "c": 0, "w": 966}, {"s": "prof-non-ho-capito", "d": "2026-01-16", "t": "Prof non ho capito", "st": "Una riflessione di Luca Scalzullo su IA e scuola", "u": "https://armandobisogno.substack.com/p/prof-non-ho-capito", "l": "scu", "x": "Il docente come regista: la domanda passa da «l'hai fatto tu?» a «sai spiegarlo e difenderlo?».", "r": ["Luca Scalzullo", "Alessandro Baricco"], "h": 6, "c": 4, "w": 1183}, {"s": "parliamo-e-non-ci-capiamo", "d": "2026-01-30", "t": "Parliamo e non ci capiamo", "st": "Abbiamo bisogno di neologismi per capire le macchine?", "u": "https://armandobisogno.substack.com/p/parliamo-e-non-ci-capiamo", "l": "men", "x": "I concetti delle macchine non sono i nostri, dalla mossa 37 di AlphaGo in poi: servono neologismi come strumenti cognitivi.", "r": [], "h": 7, "c": 0, "w": 945}, {"s": "venti-minuti-con-gesu", "d": "2026-02-13", "t": "Venti minuti con Gesù", "st": "Cosa può ricordarci sulla IA una 'chat religiosa'", "u": "https://armandobisogno.substack.com/p/venti-minuti-con-gesu", "l": "sac", "x": "Una chat con Gesù ricicla soluzioni teologiche antiche e, alla fine, ripiega sul mistero.", "r": ["Agostino", "Tommaso d'Aquino"], "h": 7, "c": 1, "w": 1219}, {"s": "altre-macchine-1", "d": "2026-02-23", "t": "Altre Macchine #1", "st": "Cose interessanti lette su Substack", "u": "https://armandobisogno.substack.com/p/altre-macchine-1", "l": "can", "x": "Nasce la rassegna del lunedì: letture altrui su tecnologia, immagini, psicologia.", "r": [], "h": 5, "c": 1, "w": 472}, {"s": "una-bellissima-impresa-infinita", "d": "2026-02-27", "t": "Una bellissima impresa infinita", "st": "Cosa ci insegna il rapporto tra IA e filologia", "u": "https://armandobisogno.substack.com/p/una-bellissima-impresa-infinita", "l": "hum", "x": "La filologia non è una scienza esatta: l'IA allarga le ipotesi, all'umano resta la responsabilità.", "r": ["Luigi Battezzato"], "h": 4, "c": 2, "w": 965}, {"s": "andate-al-diavolo", "d": "2026-03-13", "t": "Andate al diavolo", "st": "Teoscettici e tecnoentusiasti a confronto", "u": "https://armandobisogno.substack.com/p/andate-al-diavolo", "l": "sac", "x": "Teoscettici e tecnoentusiasti si somigliano proprio nel rifiuto reciproco.", "r": ["Beth Singler", "Isaac Asimov", "Sigmund Freud"], "h": 5, "c": 0, "w": 1334}, {"s": "dio-prompt", "d": "2026-03-27", "t": "Dio prompt", "st": "Gli 'schemi religiosi' con i quali leggiamo l'IA", "u": "https://armandobisogno.substack.com/p/dio-prompt", "l": "sac", "x": "Parlare con un modello linguistico riattiva schemi religiosi: dalla biblioteca all'oracolo.", "r": ["Beth Singler"], "h": 7, "c": 0, "w": 808}, {"s": "quali-scrittori-vogliamo-formare", "d": "2026-04-10", "t": "Quali scrittori vogliamo formare?", "st": "Una riflessione del linguista Ken Hyland su IA, formazione e scrittura", "u": "https://armandobisogno.substack.com/p/quali-scrittori-vogliamo-formare", "l": "scu", "x": "Non smascherare, ma chiedersi che cosa significhi scrivere per imparare: la fluidità contro la voce.", "r": ["Ken Hyland"], "h": 6, "c": 4, "w": 920}, {"s": "insieme-ma-soli", "d": "2026-04-24", "t": "Insieme ma soli", "st": "L'iperconnessione ha ridotto i nostri spazi di condivisione?", "u": "https://armandobisogno.substack.com/p/insieme-ma-soli", "l": "pre", "x": "L'effetto Riccioli d'oro: gli altri alla distanza giusta, più richieste alle macchine e meno agli umani.", "r": ["Sherry Turkle"], "h": 5, "c": 0, "w": 878}, {"s": "giovanotto-documenti", "d": "2026-05-08", "t": "Giovanotto documenti!", "st": "Il concetto di identità nell'epoca della biometria", "u": "https://armandobisogno.substack.com/p/giovanotto-documenti", "l": "pre", "x": "La biometria confonde ciò che siamo con ciò che abbiamo.", "r": ["Luciano Floridi", "Amy Kind", "Derek Parfit"], "h": 5, "c": 1, "w": 1139}, {"s": "un-posto-conveniente", "d": "2026-05-22", "t": "Un posto conveniente", "st": "Cosa ci racconta il successo del Salone del Libro?", "u": "https://armandobisogno.substack.com/p/un-posto-conveniente", "l": "pre", "x": "Il Salone del Libro prospera grazie al suo anacronismo: il valore migra dagli oggetti alle esperienze condivise.", "r": ["Yuk Hui"], "h": 3, "c": 0, "w": 893}, {"s": "parliamo-di-magnifica-humanitas", "d": "2026-05-26", "t": "Parliamo dell'enciclica dedicata all'IA", "st": "Il 3 giugno ci vediamo online per leggere e commentare \"Magnifica Humanitas\"", "u": "https://armandobisogno.substack.com/p/parliamo-di-magnifica-humanitas", "l": "sac", "x": "Invito alla lettura condivisa dell'enciclica di Leone XIV sull'intelligenza artificiale.", "r": ["Leone XIV"], "h": 6, "c": 1, "w": 56}, {"s": "oggi-leggiamo-lenciclica-sulla-ia", "d": "2026-06-03", "t": "Oggi leggiamo l'enciclica sulla IA", "st": "Appuntamento online alle 18", "u": "https://armandobisogno.substack.com/p/oggi-leggiamo-lenciclica-sulla-ia", "l": "sac", "x": "L'appuntamento online per leggere insieme Magnifica Humanitas.", "r": ["Leone XIV"], "h": 2, "c": 0, "w": 34}, {"s": "magnifica-fragile-umanita", "d": "2026-06-19", "t": "Magnifica, fragile umanità", "st": "Una riflessione sull'enciclica di Leone XIV", "u": "https://armandobisogno.substack.com/p/magnifica-fragile-umanita", "l": "sac", "x": "Una lettura dell'enciclica di Leone XIV e dell'umanità fragile che difende.", "r": ["Leone XIV"], "h": 8, "c": 1, "w": 1020}, {"s": "una-intelligenza-fantastica", "d": "2026-07-04", "t": "Una intelligenza fantastica", "st": "Un libro sulla IA in regalo per il primo compleanno di Macchine Pensanti!", "u": "https://armandobisogno.substack.com/p/una-intelligenza-fantastica", "l": "can", "x": "Primo compleanno della newsletter: in regalo un libro sull'IA, che fa da trama ai numeri dell'estate.", "r": [], "h": 6, "c": 1, "w": 713}, {"s": "un-oracolo-nel-mio-computer", "d": "2026-07-10", "t": "Un oracolo nel mio computer", "st": "Che effetto ci fa vedere l'IA rispondere a ogni nostra domanda?", "u": "https://armandobisogno.substack.com/p/un-oracolo-nel-mio-computer", "l": "sac", "x": "Interroghiamo un'entità di cui ignoriamo il funzionamento e ci fidiamo: lo schema antico dell'oracolo.", "r": ["Beth Singler", "Walter J. Ong"], "h": 3, "c": 2, "w": 817}, {"s": "ce-labbiamo-fatta", "d": "2026-07-17", "t": "Ce l’abbiamo fatta", "st": "Perché l'IA è un collaboratore", "u": "https://armandobisogno.substack.com/p/ce-labbiamo-fatta", "l": "tec", "x": "L'umano come essere mancante che costruisce protesi, dal mito di Prometeo in poi: perché l'IA è un collaboratore.", "r": ["Bernard Stiegler", "Platone"], "h": 4, "c": 0, "w": 927}, {"s": "il-gioco-di-claude", "d": "2026-07-24", "t": "Il gioco di Claude", "st": "Perché l'IA ci sembra magica (anche se non lo è)", "u": "https://armandobisogno.substack.com/p/il-gioco-di-claude", "l": "men", "x": "Perché l'IA sembra magica: il mulino di Leibniz, Shannon e la previsione della parola successiva.", "r": ["Leibniz", "Claude Shannon"], "h": 3, "c": 0, "w": 1258}, {"s": "la-bella-copia", "d": "2026-07-31", "t": "La bella copia", "st": "Perché ci affascinano le imitazioni (fatte bene)", "u": "https://armandobisogno.substack.com/p/la-bella-copia", "l": "cre", "x": "Imitazione icastica e fantastica: ci commuove la copia fatta bene.", "r": ["Platone", "Aristotele"], "h": 5, "c": 0, "w": 772}, {"s": "senza-gli-altri", "d": "2026-08-07", "t": "Senza gli altri", "st": "Due conseguenze tossiche della IA (che non sono colpa dell'IA)", "u": "https://armandobisogno.substack.com/p/senza-gli-altri", "l": "pre", "x": "L'IA come «strumento animato» e due derive tossiche che non sono colpa sua.", "r": ["Aristotele"], "h": 12, "c": 0, "w": 727}, {"s": "substack-pangram-e-cyrano-de-bergerac", "d": "2026-08-14", "t": "Substack, Pangram e Cyrano de Bergerac", "st": "Perché l'AI Detection ci ricorda che è bene diffidare un po' del prossimo", "u": "https://armandobisogno.substack.com/p/substack-pangram-e-cyrano-de-bergerac", "l": "ved", "x": "L'AI detection come esercizio di sospetto: da Cyrano a oggi, chi parla davvero dietro un testo?", "r": [], "h": 32, "c": 16, "w": 1019}, {"s": "tormentoni-e-format", "d": "2026-08-21", "t": "Format e tormentoni", "st": "L'IA non sta impoverendo la nostra creatività. Ci avevamo già pensato noi", "u": "https://armandobisogno.substack.com/p/tormentoni-e-format", "l": "cre", "x": "Lo slop artificiale era già slop umano: l'IA è un selfie dei nostri gusti.", "r": [], "h": 9, "c": 2, "w": 1054}, {"s": "vuoto-a-perdere", "d": "2026-08-28", "t": "Vuoto a perdere", "st": "Cinquecento foto sul telefono a fine estate, il promemoria che ti ricorda dov'eri tre anni fa e un'app che promette di far parlare i morti: che rapporto abbiamo oggi con il vuoto e con l'assenza?", "u": "https://armandobisogno.substack.com/p/vuoto-a-perdere", "l": "pre", "x": "Griefbot e intolleranza al vuoto: solo un'assenza vera lascia spazio a un racconto nuovo.", "r": [], "h": 11, "c": 0, "w": 1159}, {"s": "a-che-ora-pranza-lintelligenza-artificiale", "d": "2026-09-04", "t": "A che ora pranza l'intelligenza artificiale?", "st": "Trentotto studiosi di tutto il mondo propongono di valutare l'IA con gli strumenti dell'ermeneutica filosofica", "u": "https://armandobisogno.substack.com/p/a-che-ora-pranza-lintelligenza-artificiale", "l": "hum", "x": "L'IA produce prodotti culturali: trentotto studiosi propongono di valutarla con l'ermeneutica filosofica.", "r": [], "h": 11, "c": 0, "w": 1193}, {"s": "levento-jova-a-tutti", "d": "2026-09-07", "t": "L'evento Jova (a tutti)", "st": "Quanto ci servono le esperienze live nell'epoca dei ‘salva per dopo’", "u": "https://armandobisogno.substack.com/p/levento-jova-a-tutti", "l": "pre", "x": "Otto ore di concerto e un elogio dell'esserci, nell'epoca del «salva per dopo».", "r": [], "h": 9, "c": 5, "w": 721}, {"s": "apocalypse-boh", "d": "2026-09-18", "t": "Apocalypse boh", "st": "Breve riflessione sulla verifica e sulle competenze, in attesa dell’imminente fine dell’umanità", "u": "https://armandobisogno.substack.com/p/apocalypse-boh", "l": "ved", "x": "Tra annunci apocalittici, una domanda aperta: si può firmare un contenuto che non si saprebbe produrre da soli?", "r": ["Dario Amodei"], "h": 7, "c": 3, "w": 1017}, {"s": "streghe-macchine-e-tesi-di-laurea", "d": "2026-09-25", "t": "Streghe, macchine e tesi di laurea", "st": "Il mio dialogo con Raffaele Gaito a What's Next", "u": "https://armandobisogno.substack.com/p/streghe-macchine-e-tesi-di-laurea", "l": "scu", "x": "Il dialogo con Raffaele Gaito a What's Next: la caccia alle streghe dice molto di noi.", "r": ["Raffaele Gaito"], "h": 14, "c": 10, "w": 145}, {"s": "lo-specchio-e-la-finestra", "d": "2026-10-02", "t": "Lo specchio e la finestra", "st": "Usare l’IA per aprire nuove prospettive sulle nostre storie", "u": "https://armandobisogno.substack.com/p/lo-specchio-e-la-finestra", "l": "cre", "x": "Delegata in bianco, l'IA appiattisce; usata come finestra, moltiplica le prospettive sulle nostre storie.", "r": ["Jane Austen", "Virginia Woolf"], "h": 15, "c": 5, "w": 981}, {"s": "finzioni", "d": "2026-10-16", "t": "Finzioni", "st": "Un piccolo esperimento editoriale che mi piacerebbe venisse letto (e criticato)", "u": "https://armandobisogno.substack.com/p/finzioni", "l": "cre", "x": "Una raccolta di testi prodotti con l'IA, da leggere con l'occhio del referee.", "r": [], "h": 8, "c": 2, "w": 755}, {"s": "il-male-scritto-bene", "d": "2026-10-30", "t": "Il male scritto bene", "st": "Le Humanities e il paradosso di un sapere utile a tutti ma accessibile a pochi", "u": "https://armandobisogno.substack.com/p/il-male-scritto-bene", "l": "hum", "x": "La tossicità storica dei classici e i limiti dei classificatori: la Chanson de Roland sotto esame.", "r": ["Delphine Demelas"], "h": 9, "c": 5, "w": 1251}, {"s": "datificazione", "d": "2026-11-13", "t": "Datificazione", "st": "Questa settimana Macchine Pensanti diventa un video: un esperimento per parlare del mito della neutralità dei dati", "u": "https://armandobisogno.substack.com/p/datificazione", "l": "hum", "x": "Un numero in video: il dato non è neutrale, perché nessuno sguardo viene da nessun luogo.", "r": ["Johanna Drucker"], "h": 5, "c": 0, "w": 250}, {"s": "lhai-copiato-da-wikipedia", "d": "2026-11-27", "t": "L’hai copiato da Wikipedia!", "st": "Sorvegliare e punire o accogliere e responsabilizzare l'uso dell’IA? Ne ho parlato ieri al convegno Wikimedia di Bari", "u": "https://armandobisogno.substack.com/p/lhai-copiato-da-wikipedia", "l": "scu", "x": "Da Wikipedia all'IA, le stesse domande punitive: si copia quando si pensa che nessuno leggerà.", "r": ["Julian Lucas"], "h": 13, "c": 3, "w": 1220}, {"s": "come-lavoro-con-lia", "d": "2026-12-11", "t": "Come lavoro con l’IA", "st": "Un appuntamento per mostrarvi come uso Claude Code ogni giorno", "u": "https://armandobisogno.substack.com/p/come-lavoro-con-lia", "l": "can", "x": "Augustinus artificialis: un incontro all'Università di Salerno su come un umanista usa Claude Code ogni giorno.", "r": [], "h": 3, "c": 0, "w": 285}]};
+const P=D.posts, T=D.territori, byS=Object.fromEntries(P.map(p=>[p.s,p])), TN=Object.fromEntries(T.map(t=>[t.k,t]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=dt(s);return d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear()};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const nf=new Intl.NumberFormat('it-IT');
+let sel=P[P.length-1].s, q='', who='';
+
+// cifre
+const first=dt(P[0].d), last=dt(P[P.length-1].d);
+const months=(last.getFullYear()-first.getFullYear())*12+last.getMonth()-first.getMonth()+1;
+const words=P.reduce((a,p)=>a+p.w,0);
+document.getElementById('figs').innerHTML=[[P.length,'numeri'],[T.length,'territori'],[months,'mesi'],[nf.format(Math.round(words/1000))+' mila','parole']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('note').textContent='Sintesi e territori proposti da Claude a partire dai testi pubblicati; dati di Substack aggiornati al '+fd(D.g)+'.';
+
+// bussole
+const RC={};P.forEach(p=>p.r.forEach(r=>RC[r]=(RC[r]||0)+1));
+const RS=Object.keys(RC).filter(r=>RC[r]>1).sort((a,b)=>RC[b]-RC[a]||a.localeCompare(b));
+const chips=document.getElementById('chips');
+chips.insertAdjacentHTML('beforeend',RS.map(r=>`<button class="chip" type="button" aria-pressed="false" data-r="${esc(r)}">${esc(r)} · ${RC[r]}</button>`).join(''));
+
+const hit=p=>{
+  if(who&&!p.r.includes(who))return false;
+  if(q&&!norm([p.t,p.st,p.x,p.r.join(' '),TN[p.l].n].join(' ')).includes(q))return false;
+  return true};
+
+// mappa
+const svg=document.getElementById('map');
+const NS='http://www.w3.org/2000/svg';
+const x0=new Date(first.getFullYear(),first.getMonth(),1), x1=new Date(last.getFullYear(),last.getMonth()+1,1);
+function draw(){
+  const W=Math.max(svg.clientWidth,680), LW=W<820?150:176, RH=34, top=6, H=top+RH*T.length+30;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const X=d=>LW+10+(dt(d)-x0)/(x1-x0)*(W-LW-26);
+  let s='';
+  T.forEach((t,i)=>{const y=top+i*RH;
+    s+=`<rect x="0" y="${y}" width="${W}" height="${RH}" fill="#fff" fill-opacity="${i%2?0:.06}"/>`;
+    s+=`<text x="8" y="${y+RH/2+5}" fill="#e3e7ff" font-size="14">${esc(t.n)}</text>`});
+  const ay=top+RH*T.length;
+  for(let d=new Date(x0);d<=x1;d=new Date(d.getFullYear(),d.getMonth()+3,1)){
+    const xx=LW+10+(d-x0)/(x1-x0)*(W-LW-26);
+    s+=`<line x1="${xx}" x2="${xx}" y1="${top}" y2="${ay}" stroke="#fff" stroke-opacity=".14"/>`;
+    s+=`<text x="${xx}" y="${ay+20}" fill="#c9cfff" font-size="13" text-anchor="middle">${MESI[d.getMonth()].slice(0,3)}${d.getMonth()<3||d.getTime()===x0.getTime()?' '+d.getFullYear():''}</text>`}
+  const any=q||who;
+  [...P].sort((a,b)=>(a.s===sel)-(b.s===sel)).forEach(p=>{
+    const i=T.findIndex(t=>t.k===p.l), y=top+i*RH+RH/2, r=Math.min(4+Math.sqrt(p.h+2*p.c)*1.1,14), on=hit(p), me=p.s===sel;
+    s+=`<circle tabindex="0" role="button" data-s="${esc(p.s)}" aria-label="${esc(p.t+', '+fd(p.d))}" cx="${X(p.d).toFixed(1)}" cy="${y}" r="${me?r+2:r}" fill="${me?'var(--acc)':(any&&on?'#ffd0c5':'#fff')}" fill-opacity="${any&&!on?.18:.92}" stroke="${me?'#fff':'var(--blue)'}" stroke-width="${me?2.5:1.5}"><title>${esc(p.t)}</title></circle>`});
+  svg.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// scheda
+const det=document.getElementById('det');
+const lnk=p=>`<button class="lnk" type="button" data-s="${esc(p.s)}">${esc(p.t)} <small>${esc(fd(p.d))}</small></button>`;
+function show(){
+  const p=byS[sel], i=P.indexOf(p);
+  const lane=P.filter(o=>o.l===p.l&&o!==p).sort((a,b)=>Math.abs(dt(a.d)-dt(p.d))-Math.abs(dt(b.d)-dt(p.d))).slice(0,3).sort((a,b)=>a.d<b.d?-1:1);
+  const kin=P.filter(o=>o!==p&&o.r.some(r=>p.r.includes(r))&&!lane.includes(o)).slice(0,4);
+  det.innerHTML=`<p class="meta">${esc(fd(p.d))} · ${esc(TN[p.l].n)}</p><h2>${esc(p.t)}</h2>${p.st?`<p class="st">${esc(p.st)}</p>`:''}<p class="x">${esc(p.x)}</p>`+
+   (p.r.length?`<div>${p.r.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>`:'')+
+   `<p class="meta" style="margin-top:10px">${p.h} apprezzamenti · ${p.c} commenti · ${nf.format(p.w)} parole</p>`+
+   `<a class="go" href="${esc(p.u)}">Leggi su Substack</a>`+
+   `<div class="near">${lane.length?`<h4>Nello stesso territorio</h4>${lane.map(lnk).join('')}`:''}${kin.length?`<h4>Con le stesse bussole</h4>${kin.map(lnk).join('')}`:''}</div>`+
+   `<div class="pn"><button type="button" data-s="${i>0?esc(P[i-1].s):''}" ${i>0?'':'disabled'}>← Precedente</button><button type="button" data-s="${i<P.length-1?esc(P[i+1].s):''}" ${i<P.length-1?'':'disabled'}>Successivo →</button></div>`}
+
+function pick(s,jump){if(!byS[s])return;sel=s;draw();show();
+  if(location.hash.slice(1)!==s)location.hash=s;
+  if(jump)document.getElementById('mappa').scrollIntoView()}
+function filt(){
+  const n=P.filter(hit).length, any=q||who;
+  document.getElementById('cnt').textContent=any?(n===1?'1 numero':n+' numeri')+(who?' con '+who:''):'';
+  document.getElementById('clr').hidden=!any;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===who));
+  draw()}
+
+// percorsi, territori, più discussi
+document.getElementById('routes').innerHTML=D.percorsi.map(r=>`<div class="route"><h3>${esc(r.n)}</h3><p>${esc(r.x)}</p><ol class="steps">${r.s.filter(s=>byS[s]).map(s=>`<li><button type="button" data-s="${esc(s)}" data-j="1">${esc(byS[s].t)}<small>${esc(fd(byS[s].d))}</small></button></li>`).join('')}</ol></div>`).join('');
+const cnt=k=>P.filter(p=>p.l===k).length, mx=Math.max(...T.map(t=>cnt(t.k)));
+document.getElementById('terr').innerHTML=T.map(t=>`<div><h3>${esc(t.n)}</h3><p>${esc(t.x)}</p><div class="bar"><i style="width:${cnt(t.k)/mx*70}%"></i>${cnt(t.k)}</div>${P.filter(p=>p.l===t.k).map(p=>`<button class="lnk" type="button" data-s="${esc(p.s)}" data-j="1">${esc(p.t)} <small>${esc(fd(p.d))}</small></button>`).join('')}</div>`).join('');
+const T8=[...P].sort((a,b)=>(b.h+b.c)-(a.h+a.c)).slice(0,8), m8=T8[0].h+T8[0].c;
+document.getElementById('top').innerHTML=T8.map(p=>`<div class="row"><button class="lnk" type="button" data-s="${esc(p.s)}" data-j="1">${esc(p.t)}</button><div class="track"><span style="width:${(p.h+p.c)/m8*60}%"><i class="h" style="flex:${p.h}"></i><i class="c" style="flex:${p.c}"></i></span><em>${p.h} apprezzamenti · ${p.c} commenti</em></div></div>`).join('');
+
+// eventi
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');
+  if(b&&b.dataset.s){pick(b.dataset.s,!!b.dataset.j);return}
+  const c=e.target.closest('.chip');
+  if(c){who=who===c.dataset.r?'':c.dataset.r;filt()}});
+svg.addEventListener('keydown',e=>{const c=e.target.closest('circle');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c.dataset.s)}});
+document.getElementById('q').addEventListener('input',e=>{q=norm(e.target.value.trim());filt()});
+document.getElementById('clr').addEventListener('click',()=>{q='';who='';document.getElementById('q').value='';filt()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byS[h]&&h!==sel)pick(h)});
+const h0=location.hash.slice(1);if(byS[h0])sel=h0;
+show();
+}
+</script>
+</body>
+</html>
